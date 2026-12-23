@@ -6,9 +6,11 @@ sub file_proccess();
 sub is_first_rar($);
 sub unrar_file($);
 
-my $main_dir = $ARGV[0];
+my @main_dirs = @ARGV;
 
-find(\&file_proccess,$main_dir);
+die "Usage: $0 DIRECTORY...\n" unless @main_dirs;
+
+find(\&file_proccess, @main_dirs);
 
 sub file_proccess() {
     return if -d;
